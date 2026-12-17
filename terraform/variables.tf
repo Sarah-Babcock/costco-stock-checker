@@ -61,8 +61,13 @@ variable "pushover_user_param" {
   default     = "/costco-stock-checker/pushover-user-key"
 }
 
-variable "github_repo" {
-  description = "GitHub repo (owner/name) allowed to deploy through OIDC."
+variable "github_oidc_subject_prefix" {
+  description = <<-EOT
+    Start of the "sub" claim in this repo's GitHub OIDC tokens. GitHub uses
+    immutable owner and repo IDs, so a deleted-and-recreated repo with the
+    same name can't assume these roles. Find it with:
+    gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix
+  EOT
   type        = string
-  default     = "Sarah-Babcock/costco-stock-checker"
+  default     = "repo:Sarah-Babcock@244632073/costco-stock-checker@1500919949"
 }
